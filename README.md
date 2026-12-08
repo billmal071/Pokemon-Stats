@@ -1,68 +1,33 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Pokédex
 
-## Available Scripts
+Search every Pokémon, watch its base stats draw in as you scroll, compare it with another, build a team and see what it is weak to, or take the silhouette quiz.
 
-In the project directory, you can run:
+Live at https://pokedex.godofshinobi.dev
 
-### `npm start`
+## What it does
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- **Browse and search** 1,025 Pokémon by name or number. The type bar charts how many Pokémon have each type and doubles as the filter.
+- **Spotlight** a featured Pokémon that retints the whole page to its type.
+- **Profile pages** with a scroll-driven stat hexagon, a damage-taken chart, evolutions with their requirements, moves by level, a shiny toggle and the Pokémon's cry.
+- **Team builder** for up to six Pokémon, with average stats and a team weakness chart.
+- **Who's that Pokémon?** quiz with a streak counter.
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+## Stack
 
-### `npm test`
+Vite, React 19 and TypeScript with plain CSS. GSAP ScrollTrigger drives the scroll story, and tsParticles draws the type-themed particles. Data comes from [PokéAPI](https://pokeapi.co); results that never change are cached in `localStorage`.
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Run it
 
-### `npm run build`
+```sh
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # type-checks, then builds to dist/
+```
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Deploy
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+Pushes to `master` run `.github/workflows/ci.yml`: install, type-check and build, then deploy to Netlify and smoke test the live site. Pull requests only build.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The deploy step needs one repository secret, `NETLIFY_AUTH_TOKEN` (a Netlify personal access token). Without it the workflow still builds and warns that it skipped the deploy.
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+Pokémon and its names belong to Nintendo, Game Freak and Creatures. This is a fan project.
