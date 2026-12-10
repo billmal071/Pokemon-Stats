@@ -48,7 +48,7 @@ jobs:
         run: echo "::warning::NETLIFY_AUTH_TOKEN is not set, so nothing was deployed. Add it as a repository secret."
       - name: Deploy to Netlify
         if: env.NETLIFY_AUTH_TOKEN != ''
-        run: npx --yes netlify-cli@27.20.1 deploy --prod --dir dist --site "$NETLIFY_SITE_ID"
+        run: npx --yes netlify-cli@27.20.1 deploy --prod --no-build --dir dist --site "$NETLIFY_SITE_ID"
       - name: Smoke test the live site
         if: env.NETLIFY_AUTH_TOKEN != ''
         run: |
