@@ -11,7 +11,7 @@ const PICKS = [25, 6, 150, 94, 249, 384, 448, 282, 130, 445, 143, 658, 887, 133]
 
 // A full-screen featured Pokémon. The whole page takes on its type colour.
 export default function Spotlight({ onAccent }: { onAccent: (color: string) => void }) {
-  const [i, setI] = useState(() => Math.floor(Math.random() * PICKS.length));
+  const [i, setI] = useState(0) // fixed first pick so index.html can preload its artwork;
   const [mon, setMon] = useState<PokemonDetail | null>(null);
   const [paused, setPaused] = useState(false);
   const root = useRef<HTMLElement>(null);
