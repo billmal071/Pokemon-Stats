@@ -70,7 +70,7 @@ export default function Quiz() {
       {!round ? <div className="profile-skeleton" aria-busy="true" aria-label="Loading quiz" /> : (
         <div className="stage">
           <div className={`shadow${revealed ? ' open' : ''}${revealed && !right ? ' miss' : ''}${right ? ' hit' : ''}`}>
-            <img key={round.answer.id} src={artwork(round.answer.id)} width={475} height={475}
+            <img key={round.answer.id} src={artwork(round.answer.id, false, 480)} width={475} height={475}
               alt={revealed ? label(round.answer.name) : 'Silhouette of a hidden Pokémon'} />
           </div>
           <div className="answers">

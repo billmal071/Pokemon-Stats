@@ -3,8 +3,13 @@ import type { ChainNode, Entry, PokemonDetail, Species } from './types';
 const BASE = 'https://pokeapi.co/api/v2';
 
 export const idFromUrl = (url: string) => Number(url.split('/').filter(Boolean).pop());
-export const artwork = (id: number, shiny = false) =>
-  `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${shiny ? 'shiny/' : ''}${id}.png`;
+const ART = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/';
+// In production the artwork goes through Netlify's image CDN: resized to the size it is shown at, as WebP,
+// and served from our own domain. In dev it loads straight from GitHub.
+export const artwork = (id: number, shiny = false, width = 400) => {
+  const src = `${ART}${shiny ? 'shiny/' : ''}${id}.png`;
+  return import.meta.env.PROD ? `/.netlify/images?url=${encodeURIComponent(src)}&w=${width}&fm=webp` : src;
+};
 
 async function get<T>(path: string): Promise<T> {
   const res = await fetch(`${BASE}${path}`);

@@ -83,7 +83,7 @@ export default function Team() {
           const m = mons[i];
           return m ? (
             <li key={m.id} className="slot full" style={{ '--accent': colorOf(m.types[0]?.type.name) } as React.CSSProperties}>
-              <Link to={`/pokemon/${m.id}`}><img src={artwork(m.id)} alt="" width={160} height={160} /><span className="name">{label(m.name)}</span></Link>
+              <Link to={`/pokemon/${m.id}`}><img src={artwork(m.id, false, 320)} alt="" width={160} height={160} /><span className="name">{label(m.name)}</span></Link>
               <span className="pills">{m.types.map((t) => <TypePill key={t.type.name} type={t.type.name} />)}</span>
               <button type="button" className="x" aria-label={`Remove ${label(m.name)}`} onClick={() => setIds(ids.filter((n) => n !== m.id))}>×</button>
             </li>
