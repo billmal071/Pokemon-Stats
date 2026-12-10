@@ -15,6 +15,10 @@
   to = "/index.html"
   status = 200
 
+# Netlify's image CDN may resize artwork from this host.
+[images]
+  remote_images = ["https://raw.githubusercontent.com/PokeAPI/sprites/.*"]
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -25,5 +29,10 @@
 
 [[headers]]
   for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"

@@ -31,7 +31,7 @@ export default memo(function Card({ id, name, types, first }: Props) {
     <li>
       <Link ref={ref} to={`/pokemon/${id}`} viewTransition className="card" onPointerMove={move} onPointerLeave={leave}
         style={{ '--accent': colorOf(types[0]) } as React.CSSProperties}>
-        <img src={artwork(id)} alt="" width={475} height={475} loading={first ? undefined : 'lazy'} fetchPriority={first ? 'high' : undefined} decoding="async"
+        <img src={artwork(id, false, 360)} alt="" width={475} height={475} loading={first ? undefined : 'lazy'} fetchPriority={first ? 'high' : undefined} decoding="async"
           style={{ viewTransitionName: `art-${id}` } as React.CSSProperties} />
         <span className="num">{pad(id)}</span>
         <span className="name">{label(name)}</span>

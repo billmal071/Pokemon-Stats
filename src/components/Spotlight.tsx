@@ -58,7 +58,7 @@ export default function Spotlight({ onAccent }: { onAccent: (color: string) => v
     <section ref={root} className="spot" aria-label="Featured Pokémon"
       onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       <div className="layer layer-word" aria-hidden="true"><span key={id} className="spot-word">{mon ? label(mon.name) : ''}</span></div>
-      <div className="layer layer-art"><img key={id} className="spot-art" src={artwork(id)} alt="" width={475} height={475} fetchPriority="high" /></div>
+      <div className="layer layer-art"><img key={id} className="spot-art" src={artwork(id, false, 640)} alt="" width={475} height={475} fetchPriority="high" /></div>
       <div className="spot-info">
         {mon && (
           <div key={id} className="spot-text">

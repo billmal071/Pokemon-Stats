@@ -1,3 +1,5 @@
+@font-face { font-family: 'Bricolage Grotesque Variable'; font-style: normal; font-display: swap; font-weight: 200 800; src: url('/fonts/bricolage-grotesque.woff2') format('woff2'); }
+@font-face { font-family: 'Figtree Variable'; font-style: normal; font-display: swap; font-weight: 300 900; src: url('/fonts/figtree.woff2') format('woff2'); }
 :root {
   --bg: #1c1f3a;
   --panel: #262a4d;
@@ -311,8 +313,9 @@ main.home { transition: --accent 1s ease; }
 .round { width: 2.6rem; height: 2.6rem; font-size: 1.5rem; line-height: 1; color: var(--text); background: rgb(0 0 0 / .25); border: 2px solid var(--line); border-radius: 50%; cursor: pointer; }
 .round:hover { border-color: var(--accent); }
 .dots { display: flex; flex-wrap: wrap; gap: .3rem; }
-.dots button { width: .65rem; height: .65rem; padding: 0; border: 0; border-radius: 99px; background: var(--line); cursor: pointer; transition: width .3s, background .3s; }
-.dots button.on { width: 1.6rem; background: var(--accent); }
+.dots { gap: 0; }
+.dots button { width: 1.5rem; height: 1.5rem; padding: .43rem; border: 0; border-radius: 99px; background: var(--line); background-clip: content-box; cursor: pointer; transition: width .3s, background .3s; }
+.dots button.on { width: 2.5rem; background: var(--accent); }
 @media (max-width: 760px) {
   .spot { grid-template-columns: 1fr; min-height: 0; padding-bottom: 1.5rem; }
   .layer-art { place-items: start center; padding: 1rem 0 0; }

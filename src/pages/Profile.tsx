@@ -117,7 +117,7 @@ export default function Profile() {
         <section className="hero">
           <span className="bgword" aria-hidden="true">{label(p.name)}</span>
           <div className="art">
-            <div className="halo"><img src={artwork(p.id, shiny)} alt={`${label(p.name)}${shiny ? ', shiny colours' : ''}`} width={475} height={475} style={{ viewTransitionName: `art-${p.id}` } as React.CSSProperties} /></div>
+            <div className="halo"><img src={artwork(p.id, shiny, 640)} alt={`${label(p.name)}${shiny ? ', shiny colours' : ''}`} width={475} height={475} style={{ viewTransitionName: `art-${p.id}` } as React.CSSProperties} /></div>
             <button type="button" className="btn ghost" aria-pressed={shiny} onClick={() => setShiny((v) => !v)}>
               {shiny ? 'Show normal colours' : 'Show shiny colours'}
             </button>
@@ -169,7 +169,7 @@ export default function Profile() {
                     {stage.map((e) => (
                       <li key={e.id}>
                         <Link to={`/pokemon/${e.id}`} aria-current={e.id === p.id ? 'page' : undefined} className={e.id === p.id ? 'here' : undefined}>
-                          <img src={artwork(e.id)} alt="" width={96} height={96} loading="lazy" />
+                          <img src={artwork(e.id, false, 192)} alt="" width={96} height={96} loading="lazy" />
                           <span>{label(e.name)}{e.how && <small>{e.how}</small>}</span>
                         </Link>
                       </li>
