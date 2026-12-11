@@ -3,6 +3,7 @@ on:
   push:
     branches: [master]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 # A newer push cancels a run still in progress; never two deploys at once.
@@ -56,3 +57,23 @@ jobs:
             code=$(curl -s -o /dev/null -w '%{http_code}' --retry 5 --retry-delay 5 --retry-all-errors "https://pokedex.godofshinobi.dev$p")
             echo "$p -> $code"; [ "$code" = 200 ] || exit 1
           done
+
+  # Scores the live site on a clean runner, so the numbers don't depend on anyone's laptop.
+  lighthouse:
+    needs: deploy
+    if: always() && needs.deploy.result != 'failure' && needs.deploy.result != 'cancelled' && (github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master') && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/lighthouse-check.mjs https://pokedex.godofshinobi.dev/
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse
+          path: lighthouse
+          retention-days: 14
