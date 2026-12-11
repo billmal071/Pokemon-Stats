@@ -9,7 +9,7 @@ import SplitTitle from '../components/SplitTitle';
 import Spotlight from '../components/Spotlight';
 import TypeChart from '../components/TypeChart';
 
-const PAGE = 48;
+const PAGE = 24;
 const PALETTE = ['fire', 'water', 'grass', 'electric', 'psychic', 'flying'].map((t) => TYPE_COLOR[t]);
 
 export default function Home() {
