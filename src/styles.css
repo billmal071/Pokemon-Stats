@@ -304,6 +304,7 @@ main.home { transition: --accent 1s ease; }
 .spot-art { width: min(56vw, 470px, 62svh); filter: drop-shadow(0 30px 40px rgb(0 0 0 / .45)); animation: artIn .9s cubic-bezier(.2, .8, .2, 1) both; }
 /* The first picture is already on screen from index.html, so it doesn't animate in again. */
 .spot-art.still { animation: none; }
+.spot-text.ph { visibility: hidden; animation: none; }
 @keyframes wordIn { from { opacity: 0; transform: translateX(8%); } }
 @keyframes artIn { from { opacity: 0; transform: translateX(14%) scale(.9) rotate(4deg); } }
 .spot-info { position: relative; z-index: 2; display: grid; gap: 1.75rem; align-content: center; }
