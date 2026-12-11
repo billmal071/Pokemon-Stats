@@ -14,8 +14,12 @@ export default function Spotlight({ onAccent }: { onAccent: (color: string) => v
   const [i, setI] = useState(0) // fixed first pick so index.html can preload its artwork;
   const [mon, setMon] = useState<PokemonDetail | null>(null);
   const [paused, setPaused] = useState(false);
+  const [still, setStill] = useState(true); // true until the featured Pokémon first changes
+  const moved = useRef(false);
   const root = useRef<HTMLElement>(null);
   const id = PICKS[i];
+
+  useEffect(() => { if (moved.current) setStill(false); moved.current = true; }, [i]);
 
   useEffect(() => {
     let live = true;
@@ -58,7 +62,7 @@ export default function Spotlight({ onAccent }: { onAccent: (color: string) => v
     <section ref={root} className="spot" aria-label="Featured Pokémon"
       onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       <div className="layer layer-word" aria-hidden="true"><span key={id} className="spot-word">{mon ? label(mon.name) : ''}</span></div>
-      <div className="layer layer-art"><img key={id} className="spot-art" src={artwork(id, false, 640)} alt="" width={475} height={475} fetchPriority="high" /></div>
+      <div className="layer layer-art"><img key={id} className={still ? 'spot-art still' : 'spot-art'} src={artwork(id, false, 640)} alt="" width={475} height={475} fetchPriority="high" /></div>
       <div className="spot-info">
         {mon && (
           <div key={id} className="spot-text">
