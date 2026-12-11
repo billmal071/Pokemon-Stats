@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const BARS = 28;
+const BARS = 32; // fftSize (BARS * 2) must be a power of two, or the analyser throws and the bars never draw
 
 // Plays the Pokémon's cry and draws its frequencies as it sounds.
 export default function CryButton({ url, name }: { url?: string; name: string }) {
