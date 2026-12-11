@@ -52,9 +52,7 @@ export default function Home() {
       <Particles kind="stars" color="#8b93ff" palette={PALETTE} />
       <Spotlight onAccent={setAccent} />
       <SplitTitle text="Find a Pokémon" />
-      <p className="lede">
-        {entries ? `Search ${entries.length.toLocaleString()} Pokémon by name or number, or narrow them by type.` : 'Search by name or number, or narrow by type.'}
-      </p>
+      <p className="lede">Search by name or number, or narrow them by type.</p>
 
       <form role="search" className="search" onSubmit={(e) => e.preventDefault()}>
         <label htmlFor="q" className="visually-hidden">Name or number</label>

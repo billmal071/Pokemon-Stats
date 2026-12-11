@@ -1,9 +1,19 @@
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import Home from './pages/Home';
-import Profile from './pages/Profile';
-import Quiz from './pages/Quiz';
-import Team from './pages/Team';
+
+// Only the home page is in the first download. The rest load as separate chunks, and are fetched
+// quietly once the home page has settled so that navigating to them is still instant.
+const loadProfile = () => import('./pages/Profile');
+const loadQuiz = () => import('./pages/Quiz');
+const loadTeam = () => import('./pages/Team');
+const Profile = lazy(loadProfile);
+const Quiz = lazy(loadQuiz);
+const Team = lazy(loadTeam);
+if (typeof window !== 'undefined') {
+  const warm = () => { loadProfile(); loadTeam(); loadQuiz(); };
+  'requestIdleCallback' in window ? setTimeout(() => requestIdleCallback(warm), 3000) : setTimeout(warm, 4000);
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -40,6 +50,7 @@ export default function App() {
         </nav>
       </header>
       <ScrollToTop />
+      <Suspense fallback={<main id="main" className="wrap" aria-busy="true" />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/pokemon/:id" element={<Profile />} />
@@ -47,6 +58,7 @@ export default function App() {
         <Route path="/quiz" element={<Quiz />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
       <footer className="foot">
         Data from <a href="https://pokeapi.co">PokéAPI</a>. Pokémon and its names belong to Nintendo, Game Freak and Creatures. This is a fan project.
       </footer>
