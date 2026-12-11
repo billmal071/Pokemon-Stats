@@ -64,6 +64,15 @@ export default function Spotlight({ onAccent }: { onAccent: (color: string) => v
       <div className="layer layer-word" aria-hidden="true"><span key={id} className="spot-word">{mon ? label(mon.name) : ''}</span></div>
       <div className="layer layer-art"><img key={id} className={still ? 'spot-art still' : 'spot-art'} src={artwork(id, false, 640)} alt="" width={475} height={475} fetchPriority="high" /></div>
       <div className="spot-info">
+        {!mon && (
+          // Invisible stand-in with the same markup, so the card doesn't grow when the details arrive.
+          <div className="spot-text ph" aria-hidden="true">
+            <p className="num big">#0025</p>
+            <p className="spot-name">Pikachu</p>
+            <p className="pills"><span className="pill">Electric</span></p>
+            <span className="btn">Open Pikachu</span>
+          </div>
+        )}
         {mon && (
           <div key={id} className="spot-text">
             <p className="num big">{pad(id)}</p>
