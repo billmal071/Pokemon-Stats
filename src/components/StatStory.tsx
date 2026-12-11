@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { clamp01, gsap, reducedMotion, ScrollTrigger } from '../fx/motion';
+import { clamp01, gsap, reducedMotion } from '../fx/motion';
+import { ScrollTrigger } from '../fx/scroll';
 import Radar, { pointAt, ratioOf, shapePoints, type Stat } from './Radar';
 
 // A rough read of a base stat; a design device, not an official rating.
