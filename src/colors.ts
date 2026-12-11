@@ -8,9 +8,19 @@ export const TYPE_COLOR: Record<string, string> = {
 export const colorOf = (type?: string) => TYPE_COLOR[type ?? 'normal'] ?? TYPE_COLOR.normal;
 
 // Pick readable text for a type-coloured fill.
+const DARK = '#14162b', LIGHT = '#f6f5ff';
+const luminance = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a: string, b: string) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+// Whichever of the two inks reads better on this background (WCAG contrast ratio).
 export function inkOn(hex: string): string {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? '#14162b' : '#f6f5ff';
+  return contrast(hex, DARK) >= contrast(hex, LIGHT) ? DARK : LIGHT;
 }
 
 export const label = (slug: string) =>
